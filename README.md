@@ -89,6 +89,7 @@ Claude will not reach for it on its own.
 | `/review-loop` | manual | Orchestrate parallel reviewer subagents (plus Codex) over a change, fix must-fix findings with fixer subagents, and repeat until every reviewer approves. |
 | `/sqlite-testing-philosophy` | **automatic** | Review test effectiveness and implement stronger tests using SQLite-inspired fault injection, independent correctness oracles, and adversarial testing. |
 | `/ssot-check` | manual | Find Single Source of Truth violations in the codebase and report the drift each will cause, with concrete fixes. |
+| `/terminal-ui-design` | manual | Design or review a terminal interface (CLI commands and their output, inline live regions, or full-screen TUIs) against a low-capability floor and clig.dev, with a traced pass/fail checklist and a CLI probe script. |
 | `/testing-philosophy` | **automatic** | Honeycomb test strategy for everyday suites in any language - big hermetic slice (e2e) tests and integration tests first, few unit tests - with classical-school mocking and … |
 | `/thermo-nuclear-code-review` | manual | Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. |
 | `/transcript-summarizer` | manual | Summarize a YouTube video or transcript file. |
