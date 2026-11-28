@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Incrementally mirror Claude Code transcripts to CLAUDE_BACKUP_DEST.
+# Only new/changed files are copied. No --delete, so sessions Claude Code
+# prunes after cleanupPeriodDays stay in the backup.
+#
+# Config (required): ~/.config/claude-transcripts-backup.env
+#   CLAUDE_BACKUP_DEST=/absolute/path/to/backup/dir
+#
+# DEST must already exist; it is never created. If it is missing (e.g. the
+# drive holding it is unplugged), the run is skipped. Create it once by hand.
+set -euo pipefail
+
+DEST=${CLAUDE_BACKUP_DEST:?set CLAUDE_BACKUP_DEST}
+# EnvironmentFile= doesn't expand ~ or $VARS; fail loudly instead of
+# silently skipping forever on a path that can never exist.
+[[ $DEST == /* ]] || { echo "CLAUDE_BACKUP_DEST must be an absolute path: $DEST" >&2; exit 1; }
+
+if [ ! -d "$DEST" ]; then
+  echo "$DEST missing, skipping" >&2
+  exit 0
+fi
+
+# -rt instead of -a: works on filesystems without unix perms/owners (NTFS).
+# --modify-window=1 tolerates FAT/NTFS timestamp rounding.
+rsync -rt --modify-window=1 --itemize-changes \
+  "$HOME/.claude/projects" "$HOME/.claude/history.jsonl" "$DEST/"
+date -Is > "$DEST/.last-backup"

@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up Claude Code transcripts
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/claude-transcripts-backup.env
+ExecStart=%h/.local/bin/backup-claude-transcripts
